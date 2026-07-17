@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { 
   ArrowRight,
@@ -8,10 +9,14 @@ import {
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 import ProgressAnalytics from "@/components/therapy/ProgressAnalytics";
+import EmergencyAlert from "@/components/therapy/EmergencyAlert";
 
 export default function TherapyPage() {
+  const [showEmergency, setShowEmergency] = useState(false);
+
   return (
     <DashboardLayout>
+      {showEmergency && <EmergencyAlert onGoBack={() => setShowEmergency(false)} />}
       <div className="max-w-5xl mx-auto space-y-12 pb-12">
         
         {/* Header Setup */}
@@ -24,7 +29,7 @@ export default function TherapyPage() {
           </div>
           
           <div className="flex gap-3">
-             <button className="flex items-center gap-2 bg-red-50 text-red-600 px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-red-100 transition-colors border border-red-100 shadow-sm">
+             <button onClick={() => setShowEmergency(true)} className="flex items-center gap-2 bg-red-50 text-red-600 px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-red-100 transition-colors border border-red-100 shadow-sm">
                <Phone className="w-4 h-4" /> SOS Helpline
              </button>
           </div>
